@@ -448,7 +448,7 @@ def main():
         for j, i in enumerate(picks):
             Kp = Dm[i] @ plane.T + offs[i]; c = W @ Kp
             ax.plot(c[:, 0], c[:, 1], linestyle=_LS[j], color=_GREY[j], lw=lw, zorder=4,
-                    label=f"Template {j+1}")
+                    label=f"Context {j+1}")
             for k in range(7):
                 ax.plot(Kp[k, 0], Kp[k, 1], "o", ms=ms, color=DAY_C[k],
                         markeredgecolor=_GREY[j], markeredgewidth=0.6, zorder=5)
@@ -683,7 +683,7 @@ def main():
         f"{nm} {100*np.median(frac[m]):.2f}%" for nm, m in
         (("weekday", ps), ("near_miss", cls == "near_miss"), ("matched_neg", mneg),
          ("floor", cls == "floor"))))
-    print("panel C templates:")
+    print("panel C contexts:")
     for j, i in enumerate(picks):
         print(f"  {j+1}. {prompt(i)!r}")
     return 0
